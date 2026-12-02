@@ -4,6 +4,14 @@ Jeder Prompt an Claude mit kurzer Zusammenfassung, **neueste oben**. Offene Punk
 
 ---
 
+## 2026-12-02 14:57 CET
+
+**Prompt:** «fortnite-variante auch ganz durchspielen»
+
+**Zusammenfassung (1.3.2):** Beim Durchspielen der Fortnite-Variante lagen Tänze `null.png`, `null_2.png` im
+Archiv: Fortnite-API.com liefert für unfertige «…_Intro»-Einträge den Namen als Text "null" (aktuell 421 Stück).
+Einträge ohne echten Namen werden übersprungen und gemeldet. Neuer Test, 70 grün.
+
 ## 2026-12-02 14:46 CET
 
 **Prompt:** «fussball-varianten einmal ganz durchspielen»

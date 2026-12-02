@@ -8,7 +8,7 @@ import pytest
 
 from gamegrab.netz import GamegrabFehler
 
-from conftest import (OGG, fortnite_session, fussball_session, gtav_session, minecraft_session, png,
+from conftest import (DATEN, OGG, fortnite_session, fussball_session, gtav_session, minecraft_session, png,
                       pokemon_session)
 
 
@@ -382,3 +382,17 @@ def test_leere_tabellen_ohne_csv_und_zip_ohne_gitignore(lauf):
     with zipfile.ZipFile(erg.zip) as z:
         namen = z.namelist()
     assert namen and not any(n.endswith(".gitignore") for n in namen)
+
+
+def test_fortnite_eintraege_ohne_namen_ueberspringen(lauf):
+    s = fortnite_session()
+    daten = json.loads((DATEN / "fortnite_br.json").read_text("utf-8"))
+    vorlage = next(c for c in daten["data"] if c["type"]["value"] == "emote")
+    for i, name in enumerate(["null", None, "  "]):
+        daten["data"].append(dict(vorlage, id=f"EID_Platzhalter{i}_Intro", name=name, added="2099-01-01T00:00:00Z"))
+    s.json("https://fortnite-api.com/v2/cosmetics/br?language=de", daten)
+    erg, meldungen = lauf("fortnite", s, typ=["emote"], anzahl=20)
+    zeilen = lies_csv(erg.ziel / "items.csv")
+    assert zeilen and not any("Platzhalter" in z["id"] for z in zeilen)
+    assert not any(p.stem.startswith("null") for p in (erg.ziel / "taenze").iterdir())
+    assert any("3 Einträge ohne Namen" in m for m in meldungen)

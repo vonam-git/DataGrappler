@@ -61,6 +61,12 @@ class Fortnite(Adapter):
     }
 
     @staticmethod
+    def _hat_namen(c) -> bool:
+        """Die API liefert für unfertige Einträge (z.B. «…_Intro»-Tänze) den Namen als Text "null"."""
+        name = (c.get("name") or c.get("title") or "").strip()
+        return bool(name) and name.lower() not in {"null", "none", "tbd"}
+
+    @staticmethod
     def _passt(c, opt) -> bool:
         if opt.seltenheit and ((c.get("rarity") or {}).get("value") or "").lower() not in {s.lower() for s in opt.seltenheit}:
             return False
@@ -83,10 +89,17 @@ class Fortnite(Adapter):
             antwort = http.get_json(f"{API}/v2/cosmetics/br", params={"language": opt.sprache})
             alle = antwort.get("data") or []
             pro_typ = {t: [] for t in br_typen}
+            ohne_namen = 0
             for c in alle:
                 t = ((c.get("type") or {}).get("value") or "").lower()
-                if t in pro_typ and self._passt(c, opt):
+                if t not in pro_typ:
+                    continue
+                if not self._hat_namen(c):
+                    ohne_namen += 1
+                elif self._passt(c, opt):
                     pro_typ[t].append(c)
+            if ohne_namen:
+                self.melde(f"{ohne_namen} Einträge ohne Namen übersprungen (Platzhalter der API)")
             zeilen = []
             for t in br_typen:
                 auswahl = sorted(pro_typ[t], key=lambda c: c.get("added") or "", reverse=True)

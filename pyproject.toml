@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "gamegrab"
-version = "1.3.1"
+version = "1.3.2"
 description = "Rohdaten-Sammler für die Durchblick-Werkstatt (Modul 141): Spieldaten aus offenen Quellen"
 readme = "README.md"
 requires-python = ">=3.11"
