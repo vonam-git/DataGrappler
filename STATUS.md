@@ -4,6 +4,13 @@ Jeder Prompt an Claude mit kurzer Zusammenfassung, **neueste oben**. Offene Punk
 
 ---
 
+## 2026-12-02 13:55 CET
+
+**Prompt:** «bitte keine alten python mehr verwenden in keinem projekt»
+
+**Zusammenfassung:** Version 1.3.0: `requires-python >=3.11` (3.10 seit Oktober 2026 ohne Pflege), CI mit 3.11 und
+neuestem Python, README. Lokal 68 Tests grün mit 3.11.18 und 3.15.2.
+
 ## 2026-12-02 13:30 CET
 
 **Prompt:** «du kannst gerne die bentuzer ung benutzergruppen pro auftrag und so passend irgendwie anpassen und dann auch

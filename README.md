@@ -20,7 +20,7 @@ Diesen Ordner ziehst du direkt in die Werkstatt von [Durchblick](https://github.
 
 ## Installation
 
-Du brauchst Python 3.10 oder neuer (empfohlen: die neueste Version).
+Du brauchst Python 3.11 oder neuer, am besten die neueste Version. Ältere Versionen werden nicht mehr gepflegt und nicht unterstützt.
 
 ```bash
 git clone https://github.com/vonam-git/DataGrappler.git
@@ -212,7 +212,7 @@ python -m pytest
 ```
 
 Die Tests laufen ohne Internet: Sie verwenden aufgezeichnete, gekürzte Beispielantworten in `tests/daten/`.
-GitHub Actions prüft immer auf dem neuesten Ubuntu mit dem neuesten Python und zusätzlich mit Python 3.10 (älteste unterstützte Version), bei jedem Push und jeden Montag. `scripts/neueste_versionen.py` lässt die Prüfung fehlschlagen, wenn nicht das neueste Python läuft; Dependabot hält Actions und Pakete aktuell. Gearbeitet wird auf `develop`, stabile Stände kommen nach `main`.
+GitHub Actions prüft immer auf dem neuesten Ubuntu mit dem neuesten Python und zusätzlich mit Python 3.11 (älteste noch gepflegte Version), bei jedem Push und jeden Montag. `scripts/neueste_versionen.py` lässt die Prüfung fehlschlagen, wenn nicht das neueste Python läuft; Dependabot hält Actions und Pakete aktuell. Gearbeitet wird auf `develop`, stabile Stände kommen nach `main`.
 
 ## Lizenz
 
