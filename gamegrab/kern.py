@@ -167,7 +167,8 @@ def ausfuehren(
           f"{http.anfragen} Anfragen, {http.cache_treffer} aus dem Cache)")
     if erg.zip:
         melde(f"ZIP: {erg.zip}")
-    melde("Weiter in Durchblick: Ordner in Werkstatt Schritt 1 ziehen, «In Benutzerordner einsortieren», Benutzer gamer.")
+    melde(f"Weiter in Durchblick (ab 2.3): Werkstatt, Kundenauftrag «{adapter.durchblick_auftrag}», Ordner in "
+          f"Schritt 1 ziehen, «In Benutzerordner einsortieren», Benutzer {adapter.durchblick_benutzer}.")
     return erg
 
 

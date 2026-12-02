@@ -122,9 +122,11 @@ rohdaten/fortnite_2026-11-10/
 
 ## Weiter in Durchblick
 
-1. Durchblick starten, Reiter **🛠️ Werkstatt → 1 · Rohdaten**.
-2. Den ganzen Ordner (z.B. `rohdaten/fortnite_2026-11-10`) hineinziehen oder das ZIP wählen.
-3. Ablage im ZIP: **«In Benutzerordner einsortieren»**, Benutzer **`gamer`**, Projektname z.B. `fortnite`.
+1. Durchblick (ab 2.3) starten, Reiter **🛠️ Werkstatt**. Oben den **Kundenauftrag** wählen:
+   Fussball → «Fussballverein – Saisonarchiv», alle Spiele → «eSport-Verein – Medienarchiv».
+2. **1 · Rohdaten:** den ganzen Ordner (z.B. `rohdaten/fortnite_2026-11-10`) hineinziehen oder das ZIP wählen.
+3. Ablage im ZIP: **«In Benutzerordner einsortieren»**, Benutzer **`gamer`** (Fussball: **`mitglied`**),
+   Projektname z.B. `fortnite`. `gamegrab` nennt Auftrag und Benutzer am Ende jedes Laufs.
 4. **🗜️ Rohdaten verkleinern** → weiter zu **2 · CSV generieren** → **3 · CSV prüfen** (Ziel: ✅ gültig).
 5. Nach dem Import zeigt die Galerie Bilder und Audio, gruppiert nach Kategorie (Ordner).
 

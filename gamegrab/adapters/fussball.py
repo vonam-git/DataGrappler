@@ -110,6 +110,8 @@ class Fussball(Adapter):
         "ereignisse": ["spiel_id", "nr", "minute", "sekunde", "typ", "team", "spieler", "ergebnis"],
     }
     erlaubte_hosts = ("raw.githubusercontent.com", "api.football-data.org")
+    durchblick_auftrag = "Fussballverein – Saisonarchiv"
+    durchblick_benutzer = "mitglied"
     anzahl_hinweis = "Anzahl Spiele (StatsBomb: Standard 3, wegen grosser Ereignisdateien)"
     loesung_schema = {
         "wettbewerb": {"spalten": ["id", "name", "saison"], "pk": ["id"]},

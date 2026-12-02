@@ -15,6 +15,9 @@ kaönntest du versionen auf aktuelle versionen setzen ubuntu und python das aktu
 Python läuft. Wöchentlicher Lauf (Montag) und `workflow_dispatch`; Dependabot für Actions und pip. Actions v7
 (checkout, setup-python). `requires-python >=3.10` (3.9 ist seit Oktober 2025 ohne Pflege und fehlt auf Ubuntu 26.04),
 `requests>=2.32.4`, `pytest>=8`. Lokal geprüft mit 3.10.22 und 3.15.2: je 67 Tests grün.
+CI manuell gestartet: grün auf Ubuntu 26.04 mit Python 3.15.2 und 3.10.22. Push-Events lösen keine Läufe aus (offen).
+Dazu: `gamegrab` nennt am Ende den passenden Kundenauftrag in Durchblick 2.3 (Fussball: «Fussballverein –
+Saisonarchiv», Benutzer `mitglied`; Spiele: «eSport-Verein – Medienarchiv», Benutzer `gamer`), README angepasst, 68 Tests.
 
 ## 2026-12-02 13:15 CET
 

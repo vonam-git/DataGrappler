@@ -76,6 +76,9 @@ class Adapter:
     anzahl_hinweis: str = "pro Typ"
     json_name: str = "daten.json"
     geruest: bool = False                # True = nur dokumentiertes Gerüst
+    # passender Kundenauftrag und Benutzer in der Durchblick-Werkstatt (ab Durchblick 2.3)
+    durchblick_auftrag: str = "eSport-Verein – Medienarchiv"
+    durchblick_benutzer: str = "gamer"
     loesung_schema: Schema = {}
 
     def __init__(self) -> None:

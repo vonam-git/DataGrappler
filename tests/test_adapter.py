@@ -365,3 +365,10 @@ def test_football_txt_datum_ohne_jahr():
     spiele = football_txt.lies(text, "2023-24")["matches"]
     assert [s["date"] for s in spiele] == ["2023-08-26", "2023-12-06", "2023-09-02", "2024-02-03"]
     assert spiele[1]["score"] == {"ft": [2, 2]} and "score" not in spiele[3]
+
+
+def test_hinweis_auf_kundenauftrag_in_durchblick(lauf):
+    _, meldungen = lauf("fussball", fussball_session(), wettbewerb="ch.1", saison="2024-25")
+    assert any("Kundenauftrag «Fussballverein – Saisonarchiv»" in m and "Benutzer mitglied" in m for m in meldungen)
+    _, meldungen = lauf("fortnite", fortnite_session(), typ=["outfit"], anzahl=1)
+    assert any("Kundenauftrag «eSport-Verein – Medienarchiv»" in m and "Benutzer gamer" in m for m in meldungen)
