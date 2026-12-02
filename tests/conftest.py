@@ -126,6 +126,9 @@ FD = "https://api.football-data.org/v4"
 def fussball_session() -> FakeSession:
     s = FakeSession()
     s.json_datei(f"{OF}/worldcup.json/master/2022/worldcup.json", "wc2022.json")
+    for saison in ("2024-25", "2026-27"):  # Super League nur als Football.TXT
+        s.text(f"{OF}/europe/master/switzerland/{saison}_ch1.txt",
+               (DATEN / f"ch1_{saison}.txt").read_text("utf-8"))
     s.json_datei(f"{SB}/competitions.json", "sb_competitions.json")
     s.json_datei(f"{SB}/matches/43/106.json", "sb_matches.json")
     s.json_datei(f"{SB}/events/3857286.json", "sb_events.json")

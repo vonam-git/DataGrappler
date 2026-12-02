@@ -1,0 +1,36 @@
+= Switzerland | Super League 2026/27
+
+# Dates    Sat Jul 25 2026 - Sun Feb 7 2027 (197d)
+# Teams    12
+# Matches  132
+
+
+▪ Regular Season - 1
+Sat Jul 25 2026
+  18:00   Servette FC  0-1 (0-0)  FC Basel   
+                  (Zan CELAR 78'(p))
+          FC Lausanne-Sport  1-1 (1-0)  Grasshoppers   
+                  (Ibrahim Bah Mendes 33'; Samuele Bengondo 81')
+  20:30   FC Luzern  1-3 (1-1)  FC Thun   
+                  (Stefan Knezevic 2';
+                   Nico Maier 8', Nicolas Bürgy 51', 84')
+Sun Jul 26
+  14:00   Young Boys  4-2 (2-1)  FC Sion   
+                  (Lewin Blum 22', Alvyn Sanches 40', Samuel ESSENDE 66', 73'(p);
+                   Jan Kronig 45+1', Winsley Boteli 56')
+  16:30   Lugano  2-1 (2-0)  FC Vaduz   
+                  (Antonios Papadopoulos 29', Lars MAI 37';
+                   Lutfi Dalipi 71')
+          FC Sankt Gallen  2-1 (0-0)  FC Zürich   
+                  (Lukas Görtler 70', Andrin Hunziker 74';
+                   Umeh Emmanuel 50')
+
+▪ Regular Season - 22
+Sat Feb 6
+  18:00   FC Lausanne-Sport   v   FC Luzern   
+          FC Thun   v   FC Vaduz   
+  20:30   FC Sankt Gallen   v   FC Basel   
+Sun Feb 7
+  14:00   FC Zürich   v   FC Sion   
+  16:30   Young Boys   v   Grasshoppers   
+          Servette FC   v   Lugano   

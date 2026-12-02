@@ -216,6 +216,53 @@ def test_fussball_eigentor_zaehlt_fuer_gegner(lauf):
     assert spieler[et["spieler"]]["nation"] != et["team"]
 
 
+def test_fussball_super_league_aus_football_txt(lauf):
+    """Altes Format: «Team v Team 2-1 (0-1)», Daten ohne Jahr, Runden mit Zusatz."""
+    erg, _ = lauf("fussball", fussball_session(), wettbewerb="ch.1", saison="2024-25")
+    z = erg.ziel
+    assert lies_csv(z / "wettbewerb.csv")[0]["name"] == "Swiss Super League 2024/25"
+    vereine = {v["name"]: v for v in lies_csv(z / "vereine.csv")}
+    assert len(vereine) == 12 and "FC Luzern" in vereine
+    assert (z / vereine["FC Luzern"]["datei"]).read_bytes()[:4] == b"\x89PNG"
+    spiele = lies_csv(z / "spiele.csv")
+    assert len(spiele) == 21
+    erstes = spiele[0]
+    assert (erstes["datum"], erstes["zeit"], erstes["runde"], erstes["heim"], erstes["gast"]) == (
+        "2024-07-20", "18:00", "Matchday 1", "FC Lugano", "Grasshopper Club Zürich")
+    assert (erstes["tore_heim"], erstes["tore_gast"], erstes["halbzeit"]) == ("2", "1", "0:1")
+    assert spiele[2]["zeit"] == "20:30"
+    assert any(s["zeit"] == "18:00" and s["heim"] == "Yverdon Sport FC" for s in spiele)  # Zeit gilt weiter
+    assert next(s for s in spiele if s["heim"] == "FC Winterthur" and s["datum"] == "2024-08-04")["halbzeit"] == ""
+    letztes = spiele[-1]
+    assert (letztes["datum"], letztes["runde"]) == ("2025-05-18", "Championship, Matchday 37")
+    assert not (z / "tore.csv").exists()
+
+
+def test_fussball_super_league_neues_format_mit_toren(lauf):
+    """Neues Format: «Team 0-1 (0-0) Team», Torschützen in Klammern, offene Spiele ohne Resultat."""
+    erg, _ = lauf("fussball", fussball_session(), wettbewerb="ch.1", saison="2026-27")
+    z = erg.ziel
+    spiele = lies_csv(z / "spiele.csv")
+    assert len(spiele) == 12
+    s1 = spiele[0]
+    assert (s1["heim"], s1["gast"], s1["tore_heim"], s1["tore_gast"]) == ("Servette FC", "FC Basel", "0", "1")
+    offen = [s for s in spiele if s["tore_heim"] == ""]
+    assert len(offen) == 6 and offen[-1]["datum"] == "2027-02-07" and offen[-1]["gast"] == "Lugano"
+    tore = lies_csv(z / "tore.csv")
+    gespielt = [s for s in spiele if s["tore_heim"] != ""]
+    assert len(tore) == sum(int(s["tore_heim"]) + int(s["tore_gast"]) for s in gespielt)
+    celar = next(t for t in tore if t["spieler"] == "Zan CELAR")
+    assert (celar["team"], celar["minute"], celar["penalty"]) == ("FC Basel", "78", "1")
+    kronig = next(t for t in tore if t["spieler"] == "Jan Kronig")
+    assert (kronig["team"], kronig["minute"], kronig["nachspielzeit"]) == ("FC Sion", "45", "1")
+    assert len([t for t in tore if t["spieler"] == "Nicolas Bürgy"]) == 2
+
+
+def test_fussball_txt_unbekannte_saison(lauf):
+    with pytest.raises(GamegrabFehler, match="keine Daten"):
+        lauf("fussball", fussball_session(), wettbewerb="ch.1", saison="1999-00")
+
+
 def test_fussball_football_data_ohne_geburtsdaten(lauf, monkeypatch):
     monkeypatch.setenv("FOOTBALL_DATA_TOKEN", "geheim")
     s = fussball_session()
@@ -297,3 +344,24 @@ def test_gtav_militaer_gesperrt(lauf):
 def test_gtav_anzahl_pro_klasse(lauf):
     erg, _ = lauf("gtav", gtav_session(), typ=["compacts", "super"], anzahl=1)
     assert [x["id"] for x in lies_csv(erg.ziel / "fahrzeuge.csv")] == ["asbo", "adder"]
+
+
+def test_football_txt_datum_ohne_jahr():
+    """Verschobene Spiele mitten in späteren Runden und der Jahreswechsel bekommen das richtige Jahr."""
+    from gamegrab.adapters import football_txt
+    text = """= Testliga 2023/24
+▪ Matchday 5
+  Sat Aug 26
+    18:00  A  v B  1-0 (0-0)
+  Wed Dec 6
+    20:30  C  v D  2-2
+▪ Matchday 6
+  Sat Sep 2
+    18:00  A  v C  0-1 (0-1)
+▪ Matchday 20
+  Sat Feb 3
+    18:00  B  v D
+"""
+    spiele = football_txt.lies(text, "2023-24")["matches"]
+    assert [s["date"] for s in spiele] == ["2023-08-26", "2023-12-06", "2023-09-02", "2024-02-03"]
+    assert spiele[1]["score"] == {"ft": [2, 2]} and "score" not in spiele[3]

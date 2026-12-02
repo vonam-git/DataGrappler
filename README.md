@@ -11,7 +11,7 @@ Diesen Ordner ziehst du direkt in die Werkstatt von [Durchblick](https://github.
 |---|---|---|---|
 | Fortnite | `gamegrab fortnite` | Fortnite-API.com (Community) | 12 |
 | Minecraft | `gamegrab minecraft` | PrismarineJS minecraft-data (MIT) + eigene Installation | 7 |
-| Fussball | `gamegrab fussball` | openfootball (CC0), optional football-data.org, StatsBomb | – (echte Daten) |
+| Fussball | `gamegrab fussball` | openfootball (CC0, auch Super League), optional football-data.org, StatsBomb | – (echte Daten) |
 | Pokémon | `gamegrab pokemon` | PokéAPI | 3–7 |
 | GTA V (nur Fahrzeuge) | `gamegrab gtav` | FiveM-Doku | **18** |
 | Valorant | `gamegrab valorant` | valorant-api.com (Community) | 16 · Gerüst, noch nicht umgesetzt |
@@ -53,6 +53,9 @@ gamegrab minecraft --lokal "C:\Users\du\AppData\Roaming\.minecraft" --typ items,
 # Fussball: WM 2022 mit Nationen, Spielen und Toren (Wappen erzeugt das Tool selbst)
 gamegrab fussball --wettbewerb wm --saison 2022
 gamegrab fussball --wettbewerb en.1 --saison 2024-25          # Premier League
+gamegrab fussball --wettbewerb de.1 --saison 2024-25          # Bundesliga
+gamegrab fussball --wettbewerb es.1 --saison 2024-25          # La Liga
+gamegrab fussball --wettbewerb ch.1 --saison 2024-25          # Super League (ch.2: Challenge League)
 gamegrab fussball --quelle statsbomb --wettbewerb wm --saison 2022 --anzahl 3   # Ereignisse pro Spiel
 FOOTBALL_DATA_TOKEN=dein_schluessel gamegrab fussball --quelle football-data --wettbewerb BL1 --saison 2024
 
@@ -78,11 +81,25 @@ gamegrab gtav --typ super,sports --anzahl 10
 | `--sprache de` | Sprache der Namen |
 | `--lokal [PFAD]` | Minecraft: Texturen/Töne aus der eigenen Installation |
 | `--spielversion V` | Minecraft: Java-Version, Standard die neueste |
-| `--quelle Q`, `--wettbewerb W`, `--saison S` | Fussball |
+| `--quelle Q`, `--wettbewerb W`, `--saison S` | Fussball (Ligen siehe unten) |
 | `--normalisiert` | zusätzlich `_loesung/` mit Beziehungstabellen und ERD (für die Lehrperson) |
 | `--ziel ORDNER` | Ausgabeordner, Standard `./rohdaten/<spiel>_<datum>/` |
 | `--zip` | zusätzlich als ZIP |
 | `--max-mb 50` | bricht ab, bevor der Ordner grösser wird |
+
+### Fussball-Ligen (openfootball)
+
+| Kürzel | Liga | Daten |
+|---|---|---|
+| `wm` | Weltmeisterschaft (`--saison 2022`) | Spiele, Tore, Torschützen |
+| `de.1`, `en.1`, `es.1`, `it.1`, `fr.1` … | Bundesliga, Premier League, La Liga, Serie A, Ligue 1 … | Spiele mit Resultaten |
+| `ch.1`, `ch.2` | Super League, Challenge League | Spiele mit Resultaten; ab 2026-27 auch Tore und Torschützen |
+
+Die Schweizer Ligen gibt es bei openfootball nur als Text (Format Football.TXT in
+[openfootball/europe](https://github.com/openfootball/europe/tree/master/switzerland)). `gamegrab` liest sie
+selbst ein. Vorhandene Saisons: 2014-15, 2018-19 bis 2020-21, 2023-24, 2024-25 und 2026-27 (2025-26 fehlt).
+Abgeschlossene Saisons mit allen Resultaten sind z.B. `2024-25`; in der laufenden Saison fehlen die
+Resultate der Spiele, die noch nicht gespielt sind.
 
 ## Was herauskommt
 

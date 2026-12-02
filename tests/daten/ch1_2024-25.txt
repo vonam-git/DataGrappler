@@ -1,0 +1,46 @@
+= Swiss Super League 2024/25
+
+# Date       Sat Jul 20 2024 - Sat May 24 2025 (308d)
+# Teams      12
+# Matches    228
+# Stages     Regular Season (198)  Championship (15)  Relegation (15)
+
+
+
+▪ Matchday 1
+  Sat Jul 20 2024
+    18:00  FC Lugano               v Grasshopper Club Zürich  2-1 (0-1)
+           Yverdon Sport FC        v FC Zürich                0-2 (0-0)
+    20:30  FC Winterthur           v FC St. Gallen            1-0 (0-0)
+  Sun Jul 21
+    14:15  BSC Young Boys          v FC Sion                  1-2 (1-1)
+    16:30  FC Lausanne-Sport       v FC Basel 1893            3-2 (3-1)
+           FC Luzern               v Servette FC              1-2 (0-1)
+
+
+▪ Matchday 2
+  Sat Jul 27
+    18:00  FC Sion                 v FC Lausanne-Sport        4-0 (2-0)
+           Grasshopper Club Zürich v FC Luzern                2-2 (0-1)
+    20:30  FC Basel 1893           v FC Lugano                1-2 (0-1)
+  Sun Jul 28
+    14:15  Servette FC             v Yverdon Sport FC         3-2 (2-1)
+    16:30  FC St. Gallen           v BSC Young Boys           4-0 (2-0)
+           FC Zürich               v FC Winterthur            4-2 (2-1)
+
+
+▪ Matchday 3
+  Sat Aug 3
+    18:00  FC Lugano               v Servette FC              3-1 (0-0)
+           Grasshopper Club Zürich v FC Basel 1893            0-3 (0-2)
+    20:30  FC Luzern               v FC Sion                  1-0 (0-0)
+  Sun Aug 4
+    14:15  FC Lausanne-Sport       v FC St. Gallen            3-4 (1-2)
+    16:30  FC Winterthur           v Yverdon Sport FC         0-0
+           BSC Young Boys          v FC Zürich                2-2 (1-1)
+
+▪ Championship, Matchday 37
+  Sun May 18
+    14:15  BSC Young Boys          v FC Basel 1893            6-2 (2-1)
+    16:30  FC Lausanne-Sport       v FC Lugano                1-1 (1-1)
+           FC Luzern               v Servette FC              3-4 (0-2)

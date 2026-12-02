@@ -2,7 +2,8 @@
 
 Quellen:
 - openfootball (Standard, CC0, ohne Schlüssel): Weltmeisterschaften (openfootball/worldcup.json)
-  und Ligen (openfootball/football.json)
+  und Ligen (openfootball/football.json); Ligen, die es nur als Text gibt (Schweiz: ch.1, ch.2),
+  aus openfootball/europe (Format Football.TXT, siehe football_txt.py)
 - football-data (optional): Schlüssel in FOOTBALL_DATA_TOKEN, Header X-Auth-Token, max. 10 Anfragen/Minute
 - statsbomb (optional): StatsBomb Open Data auf GitHub, Ereignisse pro Spiel, Quellenangabe Pflicht
 
@@ -15,6 +16,7 @@ import os
 import re
 from typing import Dict, List, Optional
 
+from . import football_txt
 from .base import Adapter, Erzeugt
 from ..namen import bereinige
 from ..netz import GamegrabFehler
@@ -23,6 +25,8 @@ from ..wappen import farben, hexfarbe, wappen_png
 OPENFOOTBALL = "https://raw.githubusercontent.com/openfootball"
 FOOTBALL_DATA = "https://api.football-data.org/v4"
 STATSBOMB = "https://raw.githubusercontent.com/statsbomb/open-data/master/data"
+# Ligen, die openfootball nur als Football.TXT anbietet: Länderkürzel -> Ordner in openfootball/europe
+TXT_LAENDER = {"ch": "switzerland"}
 STATSBOMB_TYPEN = {"Shot", "Substitution", "Foul Committed", "Bad Behaviour", "Own Goal Against", "Goal Keeper"}
 
 
@@ -137,7 +141,8 @@ class Fussball(Adapter):
             http.intervall = 6.0  # höchstens 10 Anfragen pro Minute
         if q == "openfootball":
             m = self._openfootball(opt, http)
-            self.quelle = "openfootball (CC0): https://github.com/openfootball/worldcup.json bzw. /football.json"
+            self.quelle = ("openfootball (CC0): https://github.com/openfootball/worldcup.json, /football.json "
+                           "bzw. /europe (Football.TXT)")
             self.lizenz = "openfootball: CC0 1.0 Universal (gemeinfrei), ohne Schlüssel."
         elif q == "football-data":
             m = self._football_data(opt, http)
@@ -183,8 +188,14 @@ class Fussball(Adapter):
         else:
             saison = _saison_liga(opt.saison)
             url = f"{OPENFOOTBALL}/football.json/master/{saison}/{wb}.json"
+        txt = re.fullmatch(r"([a-z]{2,3})\.(\d)", wb)
         try:
-            roh = http.get_json(url)
+            if txt and txt.group(1) in TXT_LAENDER:
+                url = (f"{OPENFOOTBALL}/europe/master/{TXT_LAENDER[txt.group(1)]}/"
+                       f"{saison}_{txt.group(1)}{txt.group(2)}.txt")
+                roh = football_txt.lies(http.get_text(url), saison)
+            else:
+                roh = http.get_json(url)
         except GamegrabFehler as e:
             raise GamegrabFehler(f"openfootball hat keine Daten für {wb} {saison} ({e})") from e
         m = Modell(roh.get("name") or wb, saison)

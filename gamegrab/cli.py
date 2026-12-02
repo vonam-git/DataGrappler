@@ -39,7 +39,7 @@ def _optionen_hinzufuegen(p: argparse.ArgumentParser) -> None:
                    help="Minecraft: Texturen/Töne aus der eigenen Installation lesen (Standardpfad, falls leer)")
     g.add_argument("--spielversion", metavar="V", help="Minecraft: Java-Version, Standard die neueste")
     g.add_argument("--quelle", help="Fussball: openfootball (Standard), football-data oder statsbomb")
-    g.add_argument("--wettbewerb", help="Fussball: wm (Standard), en.1, de.1 … bzw. PL, BL1 … bei football-data")
+    g.add_argument("--wettbewerb", help="Fussball: wm (Standard), de.1, en.1, es.1, ch.1 … bzw. PL, BL1 … bei football-data")
     g.add_argument("--saison", help="Fussball: z.B. 2022 (WM) oder 2024-25 (Liga)")
     a = p.add_argument_group("Ausgabe")
     a.add_argument("--normalisiert", action="store_true",
