@@ -4,6 +4,13 @@ Jeder Prompt an Claude mit kurzer Zusammenfassung, **neueste oben**. Offene Punk
 
 ---
 
+## 2026-12-02 14:10 CET
+
+**Prompt:** «ja, dependabot PRs mergen wenn grün, vorher noch was muss ich unter settings machen bei datagrappler»
+
+**Zusammenfassung:** Einstellungen per API geprüft (Actions erlaubt, Workflow aktiv, keine Rulesets) – unauffällig.
+Workflow aus- und wieder eingeschaltet, Test-Push dieses Eintrags.
+
 ## 2026-12-02 13:55 CET
 
 **Prompt:** «bitte keine alten python mehr verwenden in keinem projekt»
