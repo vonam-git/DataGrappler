@@ -8,7 +8,7 @@ Jeder Prompt an Claude mit kurzer Zusammenfassung, **neueste oben**. Offene Punk
 
 **Prompt:** «in actions war ein hinweis»
 
-**Zusammenfassung:** Im Actions-Tab stand ein Hinweis (vom Nutzer gesehen). Test-Push, ob Push-Events jetzt Läufe auslösen.
+**Zusammenfassung:** Im Actions-Tab stand ein Hinweis (vom Nutzer gesehen). Test-Push löst jetzt einen Lauf aus (grün). Problem behoben, Checkliste abgehakt.
 
 ## 2026-12-02 14:10 CET
 
