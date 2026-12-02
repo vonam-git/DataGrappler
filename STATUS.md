@@ -14,3 +14,4 @@ und dann alels pushen was nötig in allen projekten die du machst, immer alles i
 Football.TXT, darum neuer Leser `gamegrab/adapters/football_txt.py` (altes und neues Format, Daten ohne Jahr,
 Torschützen). `--wettbewerb ch.1` / `ch.2`. Gegen alle echten Saisons geprüft (Spielzahl, Tore pro Team).
 4 neue Tests (65 grün), README mit Liga-Tabelle, Version 1.1.0. Status-Dateien neu angelegt.
+CI: Runner fest auf `ubuntu-24.04` (auf `ubuntu-latest` fehlt Python 3.9). Bisher gab es im Repo keinen einzigen CI-Lauf.
