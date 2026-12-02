@@ -45,6 +45,8 @@ def schreibe_csv(pfad: Path, spalten: List[str], zeilen: Iterable[Dict[str, Any]
 def schreibe_rohform(ziel: Path, adapter: Adapter, daten: Daten) -> List[Path]:
     geschrieben = []
     for entitaet, zeilen in daten.items():
+        if not zeilen:  # leere Tabelle (z.B. Stadien bei Ligen): keine CSV mit nur einer Kopfzeile
+            continue
         spalten = adapter.entitaeten.get(entitaet)
         if spalten is None:
             spalten = list(zeilen[0].keys()) if zeilen else ["id", "name"]
@@ -211,6 +213,6 @@ def schreibe_zip(ziel: Path) -> Path:
     zpfad = ziel.with_suffix(".zip") if ziel.suffix == "" else ziel.parent / (ziel.name + ".zip")
     with zipfile.ZipFile(zpfad, "w", zipfile.ZIP_DEFLATED) as z:
         for p in sorted(ziel.rglob("*")):
-            if p.is_file():
+            if p.is_file() and p.name != ".gitignore":  # schützt nur den Ordner, gehört nicht ins Archiv
                 z.write(p, Path(ziel.name) / p.relative_to(ziel))
     return zpfad

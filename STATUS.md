@@ -4,6 +4,14 @@ Jeder Prompt an Claude mit kurzer Zusammenfassung, **neueste oben**. Offene Punk
 
 ---
 
+## 2026-12-02 14:46 CET
+
+**Prompt:** «fussball-varianten einmal ganz durchspielen»
+
+**Zusammenfassung (1.3.1):** Beim Durchspielen aller vier Ligen bis in die Datenbank gefunden: leere `stadien.csv`
+(nur Kopfzeile) und `.gitignore` im Archiv. Leere Tabellen werden nicht mehr als CSV geschrieben, das ZIP enthält
+keine `.gitignore` mehr (der Ordner bleibt geschützt). Neuer Test, 69 grün.
+
 ## 2026-12-02 14:16 CET
 
 **Prompt:** «in actions war ein hinweis»

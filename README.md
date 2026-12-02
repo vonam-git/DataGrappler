@@ -5,7 +5,7 @@ Rohdaten-Sammler für die **Durchblick-Werkstatt** (Modul 141, Datenbanken in Be
 Diesen Ordner ziehst du direkt in die Werkstatt von [Durchblick](https://github.com/vonam-git/durchblick).
 
 > 🔒 Die Bilder und Töne gehören den Spielefirmen. Verwende sie **nur im Unterricht**, veröffentliche sie nicht
-> und lade sie nie in ein öffentliches Repository hoch. Jeder Ausgabeordner enthält darum eine `.gitignore` mit `*`.
+> und lade sie nie in ein öffentliches Repository hoch. Jeder Ausgabeordner enthält darum eine `.gitignore` mit `*` (nicht im ZIP, die Werkstatt überspringt sie).
 
 | Spiel | Befehl | Quelle | PEGI |
 |---|---|---|---|

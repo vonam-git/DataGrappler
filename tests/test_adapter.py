@@ -372,3 +372,13 @@ def test_hinweis_auf_kundenauftrag_in_durchblick(lauf):
     assert any("Kundenauftrag «Fussballverein – Saisonarchiv»" in m and "Benutzer mitglied" in m for m in meldungen)
     _, meldungen = lauf("fortnite", fortnite_session(), typ=["outfit"], anzahl=1)
     assert any("Kundenauftrag «eSport-Verein – Medienarchiv»" in m and "Benutzer gamer" in m for m in meldungen)
+
+
+def test_leere_tabellen_ohne_csv_und_zip_ohne_gitignore(lauf):
+    erg, meldungen = lauf("fussball", fussball_session(), wettbewerb="ch.1", saison="2024-25", zip=True)
+    assert any("stadien: 0 Zeilen" in m for m in meldungen)
+    assert not (erg.ziel / "stadien.csv").exists() and (erg.ziel / "spiele.csv").exists()
+    assert (erg.ziel / ".gitignore").exists()  # der Ordner bleibt geschützt
+    with zipfile.ZipFile(erg.zip) as z:
+        namen = z.namelist()
+    assert namen and not any(n.endswith(".gitignore") for n in namen)
