@@ -4,6 +4,12 @@ Jeder Prompt an Claude mit kurzer Zusammenfassung, **neueste oben**. Offene Punk
 
 ---
 
+## 2026-12-02 14:16 CET
+
+**Prompt:** «in actions war ein hinweis»
+
+**Zusammenfassung:** Im Actions-Tab stand ein Hinweis (vom Nutzer gesehen). Test-Push, ob Push-Events jetzt Läufe auslösen.
+
 ## 2026-12-02 14:10 CET
 
 **Prompt:** «ja, dependabot PRs mergen wenn grün, vorher noch was muss ich unter settings machen bei datagrappler»
