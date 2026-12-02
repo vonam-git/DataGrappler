@@ -4,6 +4,18 @@ Jeder Prompt an Claude mit kurzer Zusammenfassung, **neueste oben**. Offene Punk
 
 ---
 
+## 2026-12-02 13:30 CET
+
+**Prompt:** «du kannst gerne die bentuzer ung benutzergruppen pro auftrag und so passend irgendwie anpassen und dann auch
+die daten beim genreriene so beschreiben, entsprechend den kundenaufträgen, damit dass irgendwie sinn macht, data grappler
+kaönntest du versionen auf aktuelle versionen setzen ubuntu und python das aktuelle enhemen und prüfen dassa es immer aktueles nimmt»
+
+**Zusammenfassung (DataGrappler, Version 1.2.0):** CI auf `ubuntu-latest` (26.04) mit Python `3.x` + `check-latest`
+(zurzeit 3.15.2) und Python 3.10 als Minimum; `scripts/neueste_versionen.py` bricht ab, wenn nicht das neueste stabile
+Python läuft. Wöchentlicher Lauf (Montag) und `workflow_dispatch`; Dependabot für Actions und pip. Actions v7
+(checkout, setup-python). `requires-python >=3.10` (3.9 ist seit Oktober 2025 ohne Pflege und fehlt auf Ubuntu 26.04),
+`requests>=2.32.4`, `pytest>=8`. Lokal geprüft mit 3.10.22 und 3.15.2: je 67 Tests grün.
+
 ## 2026-12-02 13:15 CET
 
 **Prompt:** «1 und dann 2 und bitte deutschen fussball, spanischen fussball und englischen fussball und schweizer fussball
