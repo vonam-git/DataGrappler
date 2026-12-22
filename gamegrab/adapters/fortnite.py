@@ -104,7 +104,7 @@ class Fortnite(Adapter):
             songs.sort(key=lambda s: s.get("added") or "", reverse=True)
             if opt.anzahl:
                 songs = songs[: opt.anzahl]
-            daten["songs"] = [self._song(s, namen) for s in songs]
+            daten["songs"] = [self._song(s, namen, opt) for s in songs]
         return daten
 
     def _zeile(self, c, typ, opt, namen):
@@ -112,9 +112,9 @@ class Fortnite(Adapter):
         bilder = c.get("images") or {}
         url = bilder.get(BILD_FELD[opt.bild]) or bilder.get("smallIcon") or bilder.get("icon")
         datei = ""
-        if url:
+        if url and self.platz(opt, ordner):
             datei = self.datei(namen, ordner, c.get("name") or c.get("id"), endung_aus_url(url, "png"), url)
-        if typ == "emote" and opt.medien:
+        if typ == "emote" and opt.medien and datei:
             # Eigener Clip und eigene Musik statt Originale (Musik der Tänze gehört Labels, Videos nur auf YouTube)
             titel = c.get("name") or c.get("id")
             self.datei(namen, ordner, titel, "avi", Erzeugt(tanz_avi(titel), "avi"))
@@ -137,10 +137,10 @@ class Fortnite(Adapter):
             "shop_daten": [d[:10] for d in historie[-10:]],
         }
 
-    def _song(self, s, namen):
+    def _song(self, s, namen, opt):
         url = s.get("albumArt")
         datei = ""
-        if url:
+        if url and self.platz(opt, "songs"):
             datei = self.datei(namen, "songs", s.get("title") or s.get("id"), endung_aus_url(url, "jpg"), url)
         return {
             "id": s.get("id"),

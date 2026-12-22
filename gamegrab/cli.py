@@ -46,6 +46,8 @@ def _optionen_hinzufuegen(p: argparse.ArgumentParser) -> None:
                    help="zusätzlich _loesung/ mit Beziehungstabellen und ERD (für die Lehrperson)")
     a.add_argument("--ziel", metavar="ORDNER", help="Ausgabeordner, Standard ./rohdaten/<spiel>_<datum>/")
     a.add_argument("--zip", action="store_true", help="zusätzlich als ZIP ablegen")
+    a.add_argument("--max-dateien", type=int, metavar="N",
+                   help="höchstens N Dateien (Bilder, Clips) pro Ordner; weitere Einträge nur als Datensatz in der CSV")
     a.add_argument("--ohne-medien", action="store_true",
                    help="keine selbst erzeugten Töne (WAV) und Clips (AVI) für Tänze bzw. Vereine")
     a.add_argument("--max-mb", type=float, default=50.0, help="Obergrenze für den Ordner in MB, Standard 50")
@@ -96,7 +98,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         typ=_liste(args.typ), anzahl=args.anzahl, seltenheit=_liste(args.seltenheit), neu_seit=args.neu_seit,
         suche=args.suche, bild=args.bild, sprache=args.sprache, max_mb=args.max_mb, lokal=args.lokal,
         quelle=args.quelle, wettbewerb=args.wettbewerb, saison=args.saison, spielversion=args.spielversion,
-        normalisiert=args.normalisiert, ziel=args.ziel, zip=args.zip, medien=not args.ohne_medien)
+        normalisiert=args.normalisiert, ziel=args.ziel, zip=args.zip, medien=not args.ohne_medien, max_dateien=args.max_dateien)
     if opt.anzahl is not None and opt.anzahl < 1:
         print("Fehler: --anzahl muss mindestens 1 sein.", file=sys.stderr)
         return 2

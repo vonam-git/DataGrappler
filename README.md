@@ -87,6 +87,7 @@ gamegrab gtav --typ super,sports --anzahl 10
 | `--zip` | zusätzlich als ZIP |
 | `--max-mb 50` | bricht ab, bevor der Ordner grösser wird |
 | `--ohne-medien` | keine selbst erzeugten Töne und Clips (Fortnite-Tänze, Fussball-Vereine) |
+| `--max-dateien N` | höchstens N Dateien (Bilder, Clips) pro Ordner; alle weiteren Einträge stehen nur als Datensatz in der CSV (z. B. alle 18 000 Fortnite-Einträge mit 60 Bildern pro Kategorie, ZIP etwa 23 MB) |
 
 ### Fussball-Ligen (openfootball)
 

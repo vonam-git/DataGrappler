@@ -66,3 +66,11 @@ def test_ohne_medien(lauf):
     erg, _ = lauf("fussball", fussball_session(), wettbewerb="ch.1", saison="2024-25", medien=False,
                   ziel=str(erg.ziel.parent / "fb"))
     assert not (erg.ziel / "hymnen").exists() and not (erg.ziel / "jubel").exists()
+
+
+def test_max_dateien_pro_ordner(lauf):
+    erg, _ = lauf("fortnite", fortnite_session(), typ=["outfit", "emote"], max_dateien=1)
+    zeilen = lies_csv(erg.ziel / "items.csv")
+    skins = [z for z in zeilen if z["kategorie"] == "skins"]
+    assert len(skins) == 3 and sum(1 for z in skins if z["datei"]) == 1  # alle Datensätze, nur eine Datei
+    assert len(list((erg.ziel / "skins").glob("*"))) == 1

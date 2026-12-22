@@ -75,6 +75,7 @@ def ausfuehren(
     http = HttpClient(adapter.erlaubte_hosts, adapter.rate, Cache(cache_ordner), session=session, melde=melde, **kwargs)
     namen = Dateinamen()
     adapter._dateien = []
+    adapter._pro_ordner = {}
     adapter.meldungen = []
 
     melde("1/3 Liste laden und filtern …")

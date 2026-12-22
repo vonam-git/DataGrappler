@@ -32,6 +32,7 @@ class Optionen:
     ziel: Optional[str] = None
     zip: bool = False
     medien: bool = True   # eigene Töne und Clips erzeugen (gamegrab.medien), aus mit --ohne-medien
+    max_dateien: Optional[int] = None  # höchstens so viele Einträge pro Ordner mit Datei (Rest nur als Datensatz)
 
 
 # --- Herkunft einer Datei ------------------------------------------------------
@@ -91,6 +92,16 @@ class Adapter:
         rel = namen.vergib(ordner, name, endung)
         self._dateien.append((rel, herkunft))
         return rel
+
+    def platz(self, opt: "Optionen", ordner: str) -> bool:
+        """Darf dieser Eintrag noch eine Datei bekommen? (--max-dateien pro Ordner; ohne Grenze immer)"""
+        if not opt.max_dateien:
+            return True
+        zaehler = self.__dict__.setdefault("_pro_ordner", {})
+        if zaehler.get(ordner, 0) >= opt.max_dateien:
+            return False
+        zaehler[ordner] = zaehler.get(ordner, 0) + 1
+        return True
 
     def melde(self, text: str) -> None:
         self.meldungen.append(text)
