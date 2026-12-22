@@ -4,6 +4,16 @@ Jeder Prompt an Claude mit kurzer Zusammenfassung, **neueste oben**. Offene Punk
 
 ---
 
+## 2026-12-22 16:45 CET
+
+**Prompt:** «gamegrab mit eigenen tönen und clips erweitern ausser es gäbe eine möglichkeit die originalen zu nehmen»
+
+**Zusammenfassung (1.4.0):** Originale gehen nicht (Musik der Tänze gehört Labels, Videos nur auf YouTube, deren
+Bedingungen den Download verbieten; die Fan Content Policy von Epic deckt kein Weitergeben von Rohdateien). Neu
+`gamegrab/medien.py` (nur Standardbibliothek): eigene Melodien als WAV und Clips als unkomprimiertes AVI mit Ton,
+aus einem Hash des Namens (gleicher Name = gleiche Datei). Fortnite: pro Tanz Clip und Ton in `taenze/`. Fussball:
+pro Verein Hymne (`hymnen/`) und Jubel-Clip mit dem Wappen (`jubel/`). Abschalten mit `--ohne-medien`. 74 Tests grün.
+
 ## 2026-12-02 14:46 CET
 
 **Prompt:** «fussball-varianten einmal ganz durchspielen»

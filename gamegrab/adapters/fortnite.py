@@ -6,8 +6,9 @@ Spielerstatistiken (brauchen einen Schlüssel) ruft das Tool nie ab.
 """
 from __future__ import annotations
 
-from .base import Adapter, IdVergabe, kuerze
+from .base import Adapter, Erzeugt, IdVergabe, kuerze
 from ..namen import endung_aus_url
+from ..medien import tanz_avi, ton_wav
 
 API = "https://fortnite-api.com"
 
@@ -43,7 +44,9 @@ class Fortnite(Adapter):
               "und /v2/cosmetics/tracks")
     lizenz = ("Epic Games Fan Content Policy: https://legal.epicgames.com/epicgames/fan-art-policy\n"
               "Erlaubt nicht-kommerzielle Fan-Inhalte und verlangt den untenstehenden Disclaimer.\n"
-              "Videos: nur YouTube-Links (showcaseVideo), kein Download (YouTube-Nutzungsbedingungen).")
+              "Videos: nur YouTube-Links (showcaseVideo), kein Download (YouTube-Nutzungsbedingungen).\n"
+              "Töne (WAV) und Clips (AVI) der Tänze: von gamegrab selbst erzeugt (Strichfigur, eigene Melodie), keine "
+              "Originale von Epic oder Musiklabels; frei verwendbar (CC0).")
     disclaimer = EPIC_DISCLAIMER
     anzahl_hinweis = "pro Typ (z.B. --typ outfit,backpack --anzahl 20 = 40 Items)"
     loesung_schema = {
@@ -111,6 +114,11 @@ class Fortnite(Adapter):
         datei = ""
         if url:
             datei = self.datei(namen, ordner, c.get("name") or c.get("id"), endung_aus_url(url, "png"), url)
+        if typ == "emote" and opt.medien:
+            # Eigener Clip und eigene Musik statt Originale (Musik der Tänze gehört Labels, Videos nur auf YouTube)
+            titel = c.get("name") or c.get("id")
+            self.datei(namen, ordner, titel, "avi", Erzeugt(tanz_avi(titel), "avi"))
+            self.datei(namen, ordner, titel, "wav", Erzeugt(ton_wav(titel, art="tanz"), "wav"))
         einf = c.get("introduction") or {}
         video = c.get("showcaseVideo")
         historie = c.get("shopHistory") or []

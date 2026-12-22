@@ -86,6 +86,7 @@ gamegrab gtav --typ super,sports --anzahl 10
 | `--ziel ORDNER` | Ausgabeordner, Standard `./rohdaten/<spiel>_<datum>/` |
 | `--zip` | zusätzlich als ZIP |
 | `--max-mb 50` | bricht ab, bevor der Ordner grösser wird |
+| `--ohne-medien` | keine selbst erzeugten Töne und Clips (Fortnite-Tänze, Fussball-Vereine) |
 
 ### Fussball-Ligen (openfootball)
 
@@ -118,7 +119,7 @@ rohdaten/fortnite_2026-11-10/
 - **CSV:** UTF-8, Komma, Kopfzeile, Werte mit Komma in Anführungszeichen. Jede Zeile hat `id`, `name` und – falls vorhanden – `datei` (relativer Pfad).
 - **Mehrwertige Felder stehen bewusst in einer Zelle**, getrennt mit `|`, z.B. `typen = grass|poison` oder `zutaten = 3x oak_planks|2x stick`. Das Zerlegen ist deine Aufgabe (siehe unten).
 - **Dateinamen** sind bereinigt wie in Durchblick: Kleinbuchstaben, `ä→ae`, Leerzeichen→`_`, nur `a-z 0-9 . _ -`, bei gleichen Namen `_2`, `_3`.
-- **Videos:** Fortnite liefert pro Cosmetic höchstens eine YouTube-ID. Das Tool speichert nur den Link (`video_link`) – YouTube-Videos herunterzuladen verbieten die Nutzungsbedingungen. Eigene Tanz-Clips nimmst du im Spiel selbst auf (Bildschirmaufnahme) und legst sie in `taenze/`. Die Werkstatt macht daraus 5-Sekunden-Clips.
+- **Videos:** Fortnite liefert pro Cosmetic höchstens eine YouTube-ID. Das Tool speichert nur den Link (`video_link`) – YouTube-Videos herunterzuladen verbieten die Nutzungsbedingungen, die Musik der Tänze gehört den Labels. Ab 1.4.0 legt das Tool zu jedem Tanz einen **selbst erzeugten** Clip (`.avi`, tanzende Strichfigur mit eigener Melodie) und den Ton (`.wav`) in `taenze/`. Eigene Aufnahmen aus dem Spiel kannst du zusätzlich hineinlegen. Die Werkstatt macht daraus 5-Sekunden-Clips.
 
 ## Weiter in Durchblick
 
@@ -159,7 +160,7 @@ Dies ist keine Rechtsberatung.
 
 - **Epic Games:** Die Fan Content Policy erlaubt nicht-kommerzielle Fan-Inhalte und verlangt einen Disclaimer. Er steht in `QUELLEN.txt` und `items.json`.
 - **Minecraft:** Texturen und Töne gehören Mojang. Sie werden nie aus dem Internet geladen, sondern nur mit `--lokal` aus **deiner** Installation gelesen – und nur die ausgewählten Dateien. Spieler-Skins und Benutzernamen fragt das Tool nie ab.
-- **Fussball:** Spielerdaten sind Personendaten (nDSG). Gespeichert werden nur Name, Position, Nation und Verein, **keine** Geburtsdaten, Grössen, Gewichte oder Fotos. Vereinslogos sind Marken: Das Tool erzeugt eigene Wappen (zwei Farbflächen, ohne Text). StatsBomb verlangt die Quellenangabe «Data provided by StatsBomb».
+- **Fussball:** Spielerdaten sind Personendaten (nDSG). Gespeichert werden nur Name, Position, Nation und Verein, **keine** Geburtsdaten, Grössen, Gewichte oder Fotos. Vereinslogos sind Marken: Das Tool erzeugt eigene Wappen (zwei Farbflächen, ohne Text), ab 1.4.0 auch eine eigene Hymne (`hymnen/*.wav`) und einen Jubel-Clip (`jubel/*.avi`) pro Verein. Gleicher Verein ergibt die gleiche Datei: Zwei Saisons enthalten darum absichtlich Duplikate. StatsBomb verlangt die Quellenangabe «Data provided by StatsBomb».
 - **GTA V** ist ab 18. Es werden nur Fahrzeuge geladen (keine Militärfahrzeuge, Waffen, Figuren oder Story). Den Einsatz vorher mit der Schulleitung klären.
 - **Keine Personendaten:** keine Spielerstatistiken, Accounts oder Benutzernamen, auch wenn eine API das könnte.
 - **Keine Downloads** von YouTube oder anderen Videoplattformen, keine Leaks.

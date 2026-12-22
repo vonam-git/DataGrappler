@@ -21,6 +21,7 @@ from .base import Adapter, Erzeugt
 from ..namen import bereinige
 from ..netz import GamegrabFehler
 from ..wappen import farben, hexfarbe, wappen_png
+from ..medien import jubel_avi, ton_wav
 
 OPENFOOTBALL = "https://raw.githubusercontent.com/openfootball"
 FOOTBALL_DATA = "https://api.football-data.org/v4"
@@ -164,6 +165,9 @@ class Fussball(Adapter):
         self.melde("Keine echten Logos: Wappen werden selbst erzeugt. Spieler nur mit Name/Position/Nation/Verein.")
         for t in m.teams.values():
             t["datei"] = self.datei(namen, "wappen", t["name"], "png", Erzeugt(wappen_png(t["name"]), "png"))
+            if opt.medien:  # eigene Hymne und eigener Jubel-Clip, gleicher Verein = gleiche Datei (Duplikate)
+                self.datei(namen, "hymnen", t["name"], "wav", Erzeugt(ton_wav(t["name"], 3.0, "hymne"), "wav"))
+                self.datei(namen, "jubel", t["name"], "avi", Erzeugt(jubel_avi(t["name"]), "avi"))
         self._modell = m
         daten = {
             "wettbewerb": [m.wettbewerb],
@@ -360,7 +364,9 @@ class Fussball(Adapter):
     def quellen_text(self, opt):
         return ("Datenschutz: Spielerdaten sind Personendaten (nDSG). Gespeichert werden nur Name, Position, "
                 "Nation und Verein – keine Geburtsdaten, Grössen, Gewichte oder Fotos.\n"
-                "Wappen: selbst erzeugt (zwei Farbflächen aus einem Hash des Namens), keine echten Logos.")
+                "Wappen: selbst erzeugt (zwei Farbflächen aus einem Hash des Namens), keine echten Logos.\n"
+                "Hymnen (WAV) und Jubel-Clips (AVI): selbst erzeugt aus dem Vereinsnamen, keine echten Hymnen oder "
+                "Videos; frei verwendbar (CC0).")
 
     def loesung(self, daten, opt):
         m = self._modell

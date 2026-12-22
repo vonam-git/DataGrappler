@@ -31,6 +31,7 @@ class Optionen:
     normalisiert: bool = False
     ziel: Optional[str] = None
     zip: bool = False
+    medien: bool = True   # eigene Töne und Clips erzeugen (gamegrab.medien), aus mit --ohne-medien
 
 
 # --- Herkunft einer Datei ------------------------------------------------------

@@ -49,6 +49,19 @@ def _flaeche(muster: int, x: float, y: float) -> int:
     return 1 if abs(x - 0.5) < 0.12 else 0    # Pfahl (Mittelstreifen)
 
 
+def wappen_pixel(name: str, groesse: int = GROESSE):
+    """Farbe des Wappens an der Stelle x, y (0..1) oder None ausserhalb; für Clips (gamegrab.medien)."""
+    c1, c2, muster = farben(name)
+
+    def pixel(x: float, y: float):
+        if not _im_schild(x, y):
+            return None
+        d = 2.5 / groesse
+        innen = all(_im_schild(x + dx, y + dy) for dx, dy in ((d, 0), (-d, 0), (0, d), (0, -d)))
+        return (c1, c2)[_flaeche(muster, x, y)] if innen else (40, 40, 40)
+    return pixel
+
+
 def wappen_png(name: str, groesse: int = GROESSE) -> bytes:
     c1, c2, muster = farben(name)
     rand = (40, 40, 40)
